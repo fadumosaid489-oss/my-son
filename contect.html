@@ -1,1 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Website | Contact</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fc;
+    color: #10264b;
+}
+
+nav {
+    background: #10264b;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    color: white;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #f5b942;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #f5b942;
+}
+
+.header {
+    background: linear-gradient(120deg, #10264b, #244e83);
+    text-align: center;
+    color: white;
+    padding: 65px 20px;
+}
+
+.header h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.header p {
+    color: #e3eaf5;
+}
+
+.container {
+    max-width: 650px;
+    margin: 45px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #00000012;
+}
+
+.container h2 {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #d5dce8;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+input:focus, textarea:focus {
+    border-color: #bd8521;
+}
+
+textarea {
+    height: 140px;
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #f5b942;
+    color: #10264b;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #10264b;
+    color: white;
+}
+
+.info {
+    text-align: center;
+    margin-top: 25px;
+    color: #64748b;
+    line-height: 2;
+}
+
+footer {
+    background: #10264b;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal-box {
+    background: white;
+    padding: 35px;
+    max-width: 400px;
+    width: 100%;
+    border-radius: 15px;
+    text-align: center;
+    animation: show .3s ease;
+}
+
+.modal-box h2 {
+    color: #16834a;
+}
+
+.close {
+    margin-top: 20px;
+}
+
+@keyframes show {
+    from {transform: scale(.7); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+@media(max-width:600px) {
+    nav {
+        flex-direction: column;
+        gap: 18px;
+    }
+    nav a {
+        margin: 0 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">MY<span>WEBSITE.</span></div>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<section class="header">
+    <h1>Contact Us</h1>
+    <p>We would love to hear from you. Get in touch with us!</p>
+</section>
+
+<div class="container">
+    <h2>Send Us A Message</h2>
+
+    <form onsubmit="sendMessage(event)">
+        <input type="text" placeholder="Your Full Name" required>
+        <input type="email" placeholder="Your Email Address" required>
+        <input type="text" placeholder="Subject" required>
+        <textarea placeholder="Write your message..." required></textarea>
+
+        <button type="submit">Send Message</button>
+    </form>
+
+    <div class="info">
+        <p>Email: info@example.com</p>
+        <p>Phone: +252 000 000 000</p>
+        <p>Location: Somalia</p>
+    </div>
+</div>
+
+<div class="modal" id="successModal" onclick="outsideClose(event)">
+    <div class="modal-box">
+        <h2>✓ Message Sent!</h2>
+        <p>Thank you for contacting us. We appreciate your message.</p>
+        <button class="close" onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 My Website. All Rights Reserved.</p>
+</footer>
+
+<script>
+function sendMessage(event) {
+    event.preventDefault();
+    document.getElementById("successModal").style.display = "flex";
+    event.target.reset();
+}
+
+function closeModal() {
+    document.getElementById("successModal").style.display = "none";
+}
+
+function outsideClose(event) {
+    if(event.target.id === "successModal") closeModal();
+}
+</script>
+
+</body>
+</html>
 
